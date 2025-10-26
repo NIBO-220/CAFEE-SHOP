@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Corner Café Market</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <h1>Corner Café Market</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </header>
+
+  <main class="checkout-page">
+    <section class="checkout-header">
+      <h2>Checkout</h2>
+      <p>Review your items and complete your order</p>
+    </section>
+
+    <section class="cart-summary">
+        <div class="cart-item">
+  <h3 id="itemName"></h3>
+  <p id="itemPrice"></p>
+  <p>Quantity: 1</p>
+  <button id="removeItem">Remove from Checkout</button>
+</div>
+</section>
+
+<section class="checkout-form">
+      <h3>Billing Details</h3>
+      <form>
+        <input type="text" placeholder="Full Name" required />
+        <input type="email" placeholder="Email Address" required />
+        <input type="text" placeholder="Shipping Address" required />
+        <button type="submit">Place Order</button>
+      </form>
+    </section>
+  </main>
+  <script>
+ const cart = JSON.parse(localStorage.getItem('cart'));
+const cartSection = document.querySelector('.cart-summary');
+const formSection = document.querySelector('.checkout-form');
+
+if (!cart || cart.length === 0) {
+  cartSection.innerHTML = '<p>Please add your order to checkout.</p>';
+  formSection.style.display = 'none';
+} else {
+  let total = 0;
+  let html = '';
+
+  cart.forEach(item => {
+    total += item.total;
+    html += `
+      <div class="cart-item">
+        <h3>${item.name}</h3>
+        <p>Quantity: ${item.quantity}</p>
+        <p>Price: R${item.total.toFixed(2)}</p>
+      </div>
+    `;
+  });
+
+  html += `<div class="total"><h3>Total: R${total.toFixed(2)}</h3></div>`;
+  html += `<button id="clearCart">Remove All Items</button>`;
+  cartSection.innerHTML = html;
+  formSection.style.display = 'block'; // ✅ Make sure this is here
+
+  document.getElementById('clearCart').addEventListener('click', () => {
+    localStorage.removeItem('cart');
+    cartSection.innerHTML = '<p>Your checkout has been cleared.</p>';
+    formSection.style.display = 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Corner Café Market</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <h1>Corner Café Market</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </header>
+
+  <main class="menu-page">
+    <section class="menu-header">
+      <h2>Our Menu</h2>
+      <p>Freshly baked, brewed, and served with love</p>
+    </section>
+
+    <section class="menu-filters">
+  <button class="filter-btn" data-category="all">All</button>
+  <button class="filter-btn" data-category="coffee">Coffee</button>
+  <button class="filter-btn" data-category="pastry">Pastry</button>
+  <button class="filter-btn" data-category="special">Special</button>
+</section>
+
+<section class="menu-grid">
+  <div class="menu-item" data-category="pastry">
+    <h3>Chocolate Bliss Cupcake</h3>
+    <p>R25.00</p>
+    <p>Rich chocolate sponge with espresso drizzle</p>
+  </div>
+  <div class="menu-item" data-category="coffee">
+    <h3>Morning Roast</h3>
+    <p>R15.00</p>
+    <p>Bold filter coffee with a smooth finish</p>
+  </div>
+  <div class="menu-item" data-category="pastry">
+    <h3>Cinnamon Swirl Pastry</h3>
+    <p>R30.00</p>
+    <p>Flaky layers with cinnamon sugar and glaze</p>
+  </div>
+  <div class="menu-item" data-category="special">
+    <h3>Vanilla Bean Latte</h3>
+    <p>R35.00</p>
+    <p>Steamed milk, espresso, and vanilla warmth</p>
+  </div>
+</section>
+
+    <section class="menu-grid">
+      <div class="menu-item">
+        <h3>Chocolate Bliss Cupcake</h3>
+        <p>R25.00</p>
+        <p>Rich chocolate sponge with espresso drizzle</p>
+      </div>
+      <div class="menu-item">
+        <h3>Morning Roast</h3>
+        <p>R15.00</p>
+        <p>Bold filter coffee with a smooth finish</p>
+      </div>
+      <div class="menu-item">
+        <h3>Cinnamon Swirl Pastry</h3>
+        <p>R30.00</p>
+        <p>Flaky layers with cinnamon sugar and glaze</p>
+      </div>
+      <div class="menu-item">
+        <h3>Vanilla Bean Latte</h3>
+        <p>R35.00</p>
+        <p>Steamed milk, espresso, and vanilla warmth</p>
+      </div>
+    </section>
+  </main>
+  <script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const menuItems = document.querySelectorAll('.menu-item');
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.getAttribute('data-category');
+
+      menuItems.forEach(item => {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

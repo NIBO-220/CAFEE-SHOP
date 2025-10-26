@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | Corner Café Market</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav">
+    <h1>Corner Café Market</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </header>
+
+  <main class="shop-page">
+    <section class="shop-hero">
+      <h2>Shop Our Favorites</h2>
+      <p>From cupcakes to coffee blends, everything’s crafted with care.</p>
+    </section>
+
+<section class="search-bar">
+  <form id="searchForm">
+    <input type="text" id="searchInput" placeholder="Search products..." />
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+    <section class="product-grid">
+      <div class="product-card">
+        <img src="images/airfryer.webp" alt="Airfryer" />
+        <h3>Airfryer</h3>
+        <p class="price">R1350.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+      <div class="product-card">
+        <img src="images/dishwasher.webp" alt="Dishwasher" />
+        <h3>Dishwasher</h3>
+        <p class="price">R2800.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+
+         <div class="product-card">
+        <img src="images/cordless kettle.webp" alt="Cordless kettle" />
+        <h3>Cordless kettle</h3>
+        <p class="price">R800.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+      <div class="product-card">
+        <img src="images/knife set.webp" alt="Morning Roast Beans" />
+        <h3>Kife set</h3>
+        <p class="price">R270.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+
+         <div class="product-card">
+        <img src="images/toaster.webp" alt="Chocolate Bliss Cupcake" />
+        <h3>Toaster</h3>
+        <p class="price">R300.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+      <div class="product-card">
+        <img src="images/stand mixer.webp" alt="Morning Roast Beans" />
+        <h3>Stand mixer</h3>
+        <p class="price">R500.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+
+         <div class="product-card">
+        <img src="images/stove.webp" alt="Chocolate Bliss Cupcake" />
+        <h3>Gas stove</h3>
+        <p class="price">R2500.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+      <div class="product-card">
+        <img src="images/microwave.webp" alt="Morning Roast Beans" />
+        <h3>Microwave</h3>
+        <p class="price">R600.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+
+         <div class="product-card">
+        <img src="images/kitchen scale.webp" alt="Chocolate Bliss Cupcake" />
+        <h3>Kicthen scale</h3>
+        <p class="price">R100.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+      <div class="product-card">
+        <img src="images/cast iron.webp" alt="Morning Roast Beans" />
+        <h3>Cast iron</h3>
+        <p class="price">R456.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+
+         <div class="product-card">
+        <img src="images/OIP (24).webp" alt="Chocolate Bliss Cupcake" />
+        <h3>GO-to-tumbler</h3>
+        <p class="price">R25.00</p>
+        <button class="add-to-cart">Add to Cart</button>
+
+      </div>
+    
+      
+    </section>
+  </main>
+
+<script>
+  document.getElementById('searchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const products = document.querySelectorAll('.product-card');
+
+    products.forEach(card => {
+      const title = card.querySelector('h3').textContent.toLowerCase();
+      card.style.display = title.includes(query) ? 'block' : 'none';
+    });
+  });
+</script>
+<script>
+  const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+  addToCartButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const productCard = button.closest('.product-card');
+      const name = productCard.querySelector('h3').textContent;
+      const price = parseFloat(productCard.querySelector('.price').textContent.replace('R', ''));
+      
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // Check if item already exists
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+        existingItem.total = existingItem.quantity * price;
+      } else {
+        cart.push({ name, price, quantity: 1, total: price });
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${cart.length} item(s) in checkout`);
+    });
+  });
+</script>
+</body>
+</html>
