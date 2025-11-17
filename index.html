@@ -3,92 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corner Café Market</title>
+  <title>Nathan Orinski | Cozy Digital Builder</title>
   <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header class="hero">
-    <nav class="nav">
-      <h1>Corner Café Market</h1>
-      <ul>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="about.html">About</a></li>
+
+  <!-- Fixed Header -->
+  <header class="header">
+    <img src="images/p.p.jpg" alt="Nathan Orinski" class="profile-pic" />
+    <nav>
+      <ul class="nav-links">
+        <li><a href="services.html">Services</a></li>
         <li><a href="contact.html">Contact</a></li>
-         <li><a href="checkout.html">Checkout</a></li>
       </ul>
     </nav>
-    <div class="hero-text">
-      <h2>Wake up, sip, repeat.</h2>
-      <a href="#shop" class="btn">Shop Now</a>
-    </div>
   </header>
 
-  <main id="shop" class="shop-section">
-    <h2>Shop Our Favorites</h2>
-    <div class="product-grid">
-      <div class="product-card">
-        <img src="images/stanley cup.webp" alt="Chocolate Bliss Cupcake" />
-        <h3>Stanley cup</h3>
-        <p class="price">R400.00</p>
-        <button class="add-to-cart">Add to Cart</button>
-      </div>
-      <div class="product-card">
-        <img src="images/morning roast.webp" alt="Morning Roast Beans" />
-        <h3>Morning Roast Beans</h3>
-        <p class="price">R76.00</p>
-        <button class="add-to-cart">Add to Cart</button>
-      </div>
-      <div class="product-card">
-        <img src="images/coffee maker.webp" alt="Cinnamon Swirl Pastry" />
-        <h3>Expresso machine</h3>
-        <p class="price">R2000.00</p>
-        <button class="add-to-cart">Add to Cart</button>
-      </div>
-      <div class="product-card">
-        <img src="images/OIP (24).webp" alt="To-Go Tumbler" />
-        <h3>To-Go Tumbler</h3>
-        <p class="price">R25.00</p>
-        <button class="add-to-cart">Add to Cart</button>
-    </div>
-    <script>
-  const searchInput = document.getElementById('searchInput');
-  searchInput.addEventListener('input', function () {
-    const query = this.value.toLowerCase();
-    const products = document.querySelectorAll('.product-card');
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Hi, I'm Nathan</h1>
+    <h>A Full Stack Developer but lets call it </h>
+    <h2>A Cozy Digital Builder</h2>
+    <p>I create user-friendly, feel-good websites modularly built for growth and mobile-first design.</p>
+    <a href="explore.html" class="cta-btn">Explore my work</a>
+  </section>
 
-    products.forEach(card => {
-      const title = card.querySelector('h3').textContent.toLowerCase();
-      card.style.display = title.includes(query) ? 'block' : 'none';
-    });
-  });
-</script>
-  </main>
+  <section class="highlight">
+  <h2>Check out my recent build on <span>Corner Café</span></h2>
+  <p class="highlight-desc">
+    A cozy, mobile-first menu site designed for warmth, clarity, and instant recognition. Built with modular components and soft gradients.
+  </p>
+  <!-- Trigger Button -->
+<a href="#" class="highlight-btn" id="openModal">View Project</a>
 
-<script>
-  const addToCartButtons = document.querySelectorAll('.add-to-cart');
+<!-- Modal Structure -->
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <h2>Corner Café</h2>
+    <p>A cozy, mobile-first menu site designed for warmth, clarity, and instant recognition. Built with modular components and soft gradients.</p>
+    <a href="https://cornercafe-menu.example.com" target="_blank" class="project-link">Visit Live Site</a>
+  </div>
+</div>
+  
+</section>
+ 
 
-  addToCartButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const productCard = button.closest('.product-card');
-      const name = productCard.querySelector('h3').textContent;
-      const price = parseFloat(productCard.querySelector('.price').textContent.replace('R', ''));
-      
-      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  <footer class="footer">
+    &copy; 2025 Nathan. "Every pixel placed with purpose."
+  </footer>
 
-      // Check if item already exists
-      const existingItem = cart.find(item => item.name === name);
-      if (existingItem) {
-        existingItem.quantity += 1;
-        existingItem.total = existingItem.quantity * price;
-      } else {
-        cart.push({ name, price, quantity: 1, total: price });
-      }
-
-      localStorage.setItem('cart', JSON.stringify(cart));
-      alert(`${cart.length} item(s) in checkout`);
-    });
-  });
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
